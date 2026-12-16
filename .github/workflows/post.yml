@@ -1,0 +1,32 @@
+name: Instagram paylasim
+on:
+  # schedule:   # hazır olunca açılacak
+  #   - cron: "17 15 * * *"   # 18:17 İstanbul, 18:30'a kadar bekler
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Deneme (paylaşmadan kontrol et)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: instagram-post
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 18.30'u bekle
+        if: github.event_name == 'schedule'
+        run: |
+          fark=$(( $(date -u -d "15:30" +%s) - $(date -u +%s) ))
+          if [ $fark -gt 0 ]; then sleep $fark; fi
+      - name: Paylaş
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          git config user.name "er-bot"
+          git config user.email "er-bot@users.noreply.github.com"
+          python post.py
