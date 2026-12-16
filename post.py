@@ -25,14 +25,15 @@ def main():
     if dry:
         print("Hesap:", call(IG_ID, {"fields": "username"}))
     queue = json.load(open("queue.json", encoding="utf-8"))
-    today = datetime.datetime.now(TR).date().isoformat()
-    if any(i.get("tarih") == today for i in queue):
-        print("Bugün zaten işlem yapıldı"); return
-    item = next((i for i in queue if not i.get("durum")), None)
+    now = datetime.datetime.now(TR)
+    today = now.date().isoformat()
+    slot = os.environ.get("SLOT") or ("ogle" if now.hour < 15 else "aksam")
+    if not dry and any(i.get("tarih") == today and i.get("slot") == slot for i in queue):
+        print("Bu saat için zaten paylaşım yapıldı:", slot); return
+    # Sadece Ahmet'in onayladığı videolar paylaşılır
+    item = next((i for i in queue if i.get("onay") and not i.get("durum")), None)
     if not item:
-        if dry:
-            print("Sıra boş, video kontrolü atlandı"); return
-        sys.exit("Sıra bitti, queue.json'a yeni video ekle")
+        print("Onaylı video yok, paylaşım yapılmadı"); return
     url = os.environ["BASE_URL"].rstrip("/") + "/videos/" + urllib.parse.quote(item["dosya"])
     print("Sıradaki:", item["dosya"], url)
     if dry:
@@ -54,7 +55,7 @@ def main():
     else:
         sys.exit("Video 3 denemede işlenemedi")
     # Önce ayır, sonra yayınla: aynı video iki kez paylaşılmasın
-    item.update(durum="gonderiliyor", tarih=today)
+    item.update(durum="gonderiliyor", tarih=today, slot=slot)
     save(queue, f"gonderiliyor: {item['dosya']}")
     res = call(f"{IG_ID}/media_publish", {"creation_id": cid}, post=True)
     item.update(durum="paylasildi", media_id=res["id"])

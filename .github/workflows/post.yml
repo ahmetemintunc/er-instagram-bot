@@ -1,7 +1,8 @@
 name: Instagram paylasim
 on:
-  # schedule:   # hazır olunca açılacak
-  #   - cron: "17 15 * * *"   # 18:17 İstanbul, 18:30'a kadar bekler
+  schedule:
+    - cron: "41 8 * * *"    # 11:41 İstanbul, 12:00'yi bekler
+    - cron: "11 15 * * *"   # 18:11 İstanbul, 18:30'u bekler
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,16 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 18.30'u bekle
+      - name: Paylaşım saatini bekle
         if: github.event_name == 'schedule'
         run: |
-          fark=$(( $(date -u -d "15:30" +%s) - $(date -u +%s) ))
+          if [ "${{ github.event.schedule }}" = "41 8 * * *" ]; then hedef="09:00"; else hedef="15:30"; fi
+          fark=$(( $(date -u -d "$hedef" +%s) - $(date -u +%s) ))
           if [ $fark -gt 0 ]; then sleep $fark; fi
       - name: Paylaş
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           DRY_RUN: ${{ inputs.dry_run }}
+          SLOT: ${{ github.event.schedule == '41 8 * * *' && 'ogle' || github.event.schedule == '11 15 * * *' && 'aksam' || '' }}
         run: |
           git config user.name "er-bot"
           git config user.email "er-bot@users.noreply.github.com"
