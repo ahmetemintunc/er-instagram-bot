@@ -1,7 +1,8 @@
 """Sıradaki videoyu Instagram Reels olarak paylaşır. queue.json sırayla işlenir."""
 import json, os, subprocess, sys, time, datetime, urllib.parse, urllib.request, urllib.error
 
-API = "https://graph.instagram.com"
+API = "https://graph.facebook.com"  # Unified Login, system-user token
+IG_ID = "17841463482641954"  # @explorersroadmap
 TR = datetime.timezone(datetime.timedelta(hours=3))
 
 def call(path, params, post=False):
@@ -20,22 +21,25 @@ def save(queue, msg):
     subprocess.run(["git", "push"], check=True)
 
 def main():
+    dry = os.environ.get("DRY_RUN") == "true"
+    if dry:
+        print("Hesap:", call(IG_ID, {"fields": "username"}))
     queue = json.load(open("queue.json", encoding="utf-8"))
     today = datetime.datetime.now(TR).date().isoformat()
     if any(i.get("tarih") == today for i in queue):
         print("Bugün zaten işlem yapıldı"); return
     item = next((i for i in queue if not i.get("durum")), None)
     if not item:
+        if dry:
+            print("Sıra boş, video kontrolü atlandı"); return
         sys.exit("Sıra bitti, queue.json'a yeni video ekle")
     url = os.environ["BASE_URL"].rstrip("/") + "/videos/" + urllib.parse.quote(item["dosya"])
     print("Sıradaki:", item["dosya"], url)
-    if os.environ.get("DRY_RUN") == "true":
+    if dry:
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
             print("Video erişilebilir:", r.status, r.headers.get("Content-Type"))
-        print("Hesap:", call("me", {"fields": "user_id,username"}))
         return
-    me = call("me", {"fields": "user_id"})["user_id"]
-    cid = call(f"{me}/media", {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}, post=True)["id"]
+    cid = call(f"{IG_ID}/media", {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}, post=True)["id"]
     for _ in range(20):
         status = call(cid, {"fields": "status_code"})["status_code"]
         if status == "FINISHED":
@@ -48,7 +52,7 @@ def main():
     # Önce ayır, sonra yayınla: aynı video iki kez paylaşılmasın
     item.update(durum="gonderiliyor", tarih=today)
     save(queue, f"gonderiliyor: {item['dosya']}")
-    res = call(f"{me}/media_publish", {"creation_id": cid}, post=True)
+    res = call(f"{IG_ID}/media_publish", {"creation_id": cid}, post=True)
     item.update(durum="paylasildi", media_id=res["id"])
     save(queue, f"paylasildi: {item['dosya']}")
     print("Paylaşıldı:", res["id"])
