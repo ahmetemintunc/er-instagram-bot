@@ -41,11 +41,12 @@ def main():
         return
     cid = call(f"{IG_ID}/media", {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}, post=True)["id"]
     for _ in range(20):
-        status = call(cid, {"fields": "status_code"})["status_code"]
+        info = call(cid, {"fields": "status_code,status"})
+        status = info["status_code"]
         if status == "FINISHED":
             break
         if status in ("ERROR", "EXPIRED"):
-            sys.exit(f"Video işlenemedi: {status}")
+            sys.exit(f"Video işlenemedi: {status} - {info.get('status')}")
         time.sleep(30)
     else:
         sys.exit("Video 10 dakikada işlenmedi")
