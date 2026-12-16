@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # sıradaki güncel queue.json okunsun, aynı video iki kez gitmesin
       - name: Paylaşım saatini bekle
         if: github.event_name == 'schedule'
         run: |
