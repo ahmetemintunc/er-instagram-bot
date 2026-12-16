@@ -39,17 +39,20 @@ def main():
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
             print("Video erişilebilir:", r.status, r.headers.get("Content-Type"))
         return
-    cid = call(f"{IG_ID}/media", {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}, post=True)["id"]
-    for _ in range(20):
-        info = call(cid, {"fields": "status_code,status"})
-        status = info["status_code"]
+    for deneme in range(3):  # Instagram bazen geçici ERROR döndürüyor, yayından önce tekrar dene
+        cid = call(f"{IG_ID}/media", {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}, post=True)["id"]
+        for _ in range(20):
+            info = call(cid, {"fields": "status_code,status"})
+            status = info["status_code"]
+            if status in ("FINISHED", "ERROR", "EXPIRED"):
+                break
+            time.sleep(30)
         if status == "FINISHED":
             break
-        if status in ("ERROR", "EXPIRED"):
-            sys.exit(f"Video işlenemedi: {status} - {info.get('status')}")
-        time.sleep(30)
+        print(f"Deneme {deneme + 1} olmadı: {status} - {info.get('status')}")
+        time.sleep(60)
     else:
-        sys.exit("Video 10 dakikada işlenmedi")
+        sys.exit("Video 3 denemede işlenemedi")
     # Önce ayır, sonra yayınla: aynı video iki kez paylaşılmasın
     item.update(durum="gonderiliyor", tarih=today)
     save(queue, f"gonderiliyor: {item['dosya']}")
