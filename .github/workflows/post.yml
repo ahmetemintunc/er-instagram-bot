@@ -1,8 +1,8 @@
 name: Instagram paylasim
 on:
   schedule:
-    - cron: "41 8 * * *"    # 11:41 İstanbul, 12:00'yi bekler
-    - cron: "11 15 * * *"   # 18:11 İstanbul, 18:30'u bekler
+    - cron: "7 6 * * *"     # 09:07 İstanbul, 12:00'yi bekler (GitHub gecikmesine pay)
+    - cron: "37 12 * * *"   # 15:37 İstanbul, 18:30'u bekler
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,7 +22,7 @@ jobs:
       - name: Paylaşım saatini bekle
         if: github.event_name == 'schedule'
         run: |
-          if [ "${{ github.event.schedule }}" = "41 8 * * *" ]; then hedef="09:00"; else hedef="15:30"; fi
+          if [ "${{ github.event.schedule }}" = "7 6 * * *" ]; then hedef="09:00"; else hedef="15:30"; fi
           fark=$(( $(date -u -d "$hedef" +%s) - $(date -u +%s) ))
           if [ $fark -gt 0 ]; then sleep $fark; fi
       - name: Paylaş
@@ -30,7 +30,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           DRY_RUN: ${{ inputs.dry_run }}
-          SLOT: ${{ github.event.schedule == '41 8 * * *' && 'ogle' || github.event.schedule == '11 15 * * *' && 'aksam' || '' }}
+          SLOT: ${{ github.event.schedule == '7 6 * * *' && 'ogle' || github.event.schedule == '37 12 * * *' && 'aksam' || '' }}
         run: |
           git config user.name "er-bot"
           git config user.email "er-bot@users.noreply.github.com"
