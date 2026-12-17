@@ -7,7 +7,7 @@
 
 ## Uygulamadaki "Bota uygulat"
 `oto/plan` dokümanını bir JSON dosyasına yaz, `python apply_plan.py <dosya>` çalıştır, `queue.json`'u push et, sonra `oto/durum` yaz.
-Zamanlayıcı 10 dakikada bir kontrol eder; GitHub gecikirse paylaşım en fazla 4 saat sonrasına kadar yapılır.
+cron-job.org 5 dakikada bir workflow_dispatch (dry_run=false) çağırır, GitHub schedule yedektir; gecikirse paylaşım en fazla 4 saat sonrasına kadar yapılır.
 
 ## Yayın planından yeni video ekleme
 1. "Explorer's Roadmap Yayın Planı" uygulamasındaki `uretim` kayıtlarını `queue.json` ve Instagram'daki paylaşılmış reel'lerle karşılaştır.

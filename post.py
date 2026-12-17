@@ -6,7 +6,7 @@ IG_ID = "17841463482641954"  # @explorersroadmap
 TR = datetime.timezone(datetime.timedelta(hours=3))
 SLOTS = {"ogle": "12:00", "aksam": "18:30"}
 LATE = datetime.timedelta(hours=4)    # GitHub gecikirse bu süre içinde yine paylaş
-AHEAD = datetime.timedelta(minutes=20)  # bu kadar yaklaşan paylaşımı bekle
+AHEAD = datetime.timedelta(minutes=6)   # tetikleyici 5 dakikada bir gelir; bu kadar yakını bekle
 
 def call(path, params, post=False):
     q = urllib.parse.urlencode(dict(params, access_token=os.environ["IG_TOKEN"]))
