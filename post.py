@@ -4,6 +4,9 @@ import json, os, subprocess, sys, time, datetime, urllib.parse, urllib.request, 
 API = "https://graph.facebook.com"  # Unified Login, system-user token
 IG_ID = "17841463482641954"  # @explorersroadmap
 TR = datetime.timezone(datetime.timedelta(hours=3))
+SLOTS = {"ogle": "12:00", "aksam": "18:30"}
+LATE = datetime.timedelta(hours=4)    # GitHub gecikirse bu süre içinde yine paylaş
+AHEAD = datetime.timedelta(minutes=20)  # bu kadar yaklaşan paylaşımı bekle
 
 def call(path, params, post=False):
     q = urllib.parse.urlencode(dict(params, access_token=os.environ["IG_TOKEN"]))
@@ -14,26 +17,57 @@ def call(path, params, post=False):
     except urllib.error.HTTPError as e:
         sys.exit(f"Instagram hatası {e.code}: {e.read().decode()[:500]}")
 
+def pull():
+    subprocess.run(["git", "pull", "--rebase"], check=True)
+
 def save(queue, msg):
     with open("queue.json", "w", encoding="utf-8") as f:
         json.dump(queue, f, ensure_ascii=False, indent=1)
     subprocess.run(["git", "commit", "-am", msg], check=True)
+    pull()
     subprocess.run(["git", "push"], check=True)
+
+def load():
+    return json.load(open("queue.json", encoding="utf-8"))
+
+def candidates(queue, now):
+    """(zaman, slot, video) listesi: paylaşılmayı bekleyenler, zaman sırasıyla."""
+    # Sadece Ahmet'in onayladığı ve bekletilmeyen videolar paylaşılır
+    free = [i for i in queue if i.get("onay") and not i.get("durum") and not i.get("beklet")]
+    out, taken = [], set()
+    for i in free:
+        if not i.get("saat"):
+            continue
+        t = datetime.datetime.fromisoformat(i["saat"]).replace(tzinfo=TR)
+        slot = next((s for s, h in SLOTS.items() if i["saat"][11:] == h), "ozel")
+        taken.add(i["saat"])
+        out.append((t, slot, i))
+    normal = next((i for i in free if not i.get("saat")), None)
+    for day in (now.date() - datetime.timedelta(days=1), now.date(), now.date() + datetime.timedelta(days=1)):
+        for slot, hour in SLOTS.items():
+            key = f"{day.isoformat()}T{hour}"
+            posted = any(i.get("tarih") == day.isoformat() and i.get("slot") == slot for i in queue)
+            if normal and not posted and key not in taken:
+                out.append((datetime.datetime.fromisoformat(key).replace(tzinfo=TR), slot, normal))
+    return sorted((c for c in out if c[0] >= now - LATE), key=lambda c: c[0])
 
 def main():
     dry = os.environ.get("DRY_RUN") == "true"
     if dry:
         print("Hesap:", call(IG_ID, {"fields": "username"}))
-    queue = json.load(open("queue.json", encoding="utf-8"))
-    now = datetime.datetime.now(TR)
-    today = now.date().isoformat()
-    slot = os.environ.get("SLOT") or ("ogle" if now.hour < 15 else "aksam")
-    if not dry and any(i.get("tarih") == today and i.get("slot") == slot for i in queue):
-        print("Bu saat için zaten paylaşım yapıldı:", slot); return
-    # Sadece Ahmet'in onayladığı videolar paylaşılır
-    item = next((i for i in queue if i.get("onay") and not i.get("durum")), None)
-    if not item:
-        print("Onaylı video yok, paylaşım yapılmadı"); return
+    while True:
+        queue, now = load(), datetime.datetime.now(TR)
+        upcoming = candidates(queue, now)
+        if not upcoming:
+            print("Sırada onaylı video yok"); return
+        t, slot, item = upcoming[0]
+        if dry or t <= now:
+            break
+        if t - now > AHEAD:
+            print("Şimdi paylaşılacak bir şey yok. Sıradaki:", item["dosya"], t.isoformat()); return
+        time.sleep((t - now).total_seconds())
+        pull()  # bekleme sırasında plan değişmiş olabilir
+    today = t.date().isoformat()
     url = os.environ["BASE_URL"].rstrip("/") + "/videos/" + urllib.parse.quote(item["dosya"])
     print("Sıradaki:", item["dosya"], url)
     if dry:
@@ -54,8 +88,16 @@ def main():
         time.sleep(60)
     else:
         sys.exit("Video 3 denemede işlenemedi")
+    # Video işlenirken plan değişmiş olabilir: güncel kuyruğu yeniden oku
+    pull()
+    queue = load()
+    fresh = next((i for i in queue if i["dosya"] == item["dosya"]), None)
+    keys = ("aciklama", "saat", "onay", "beklet", "durum")
+    if not fresh or any(fresh.get(k) != item.get(k) for k in keys):
+        print("Plan değişti, bu kez paylaşılmadı; bir sonraki kontrol yeni plana göre yapılır"); return
+    item = fresh
     # Önce ayır, sonra yayınla: aynı video iki kez paylaşılmasın
-    item.update(durum="gonderiliyor", tarih=today, slot=slot)
+    item.update(durum="gonderiliyor", tarih=today, slot=slot, zaman=datetime.datetime.now(TR).strftime("%Y-%m-%dT%H:%M"))
     save(queue, f"gonderiliyor: {item['dosya']}")
     res = call(f"{IG_ID}/media_publish", {"creation_id": cid}, post=True)
     item.update(durum="paylasildi", media_id=res["id"])

@@ -5,6 +5,10 @@
 - `videos/`: paylaşılacak videolar (herkese açık yayınlanır).
 - `muzik/klasik.py`: sessiz videolara, her birine ayrı olacak şekilde klasik eser gömer.
 
+## Uygulamadaki "Bota uygulat"
+`oto/plan` dokümanını bir JSON dosyasına yaz, `python apply_plan.py <dosya>` çalıştır, `queue.json`'u push et, sonra `oto/durum` yaz.
+Zamanlayıcı 10 dakikada bir kontrol eder; GitHub gecikirse paylaşım en fazla 4 saat sonrasına kadar yapılır.
+
 ## Yayın planından yeni video ekleme
 1. "Explorer's Roadmap Yayın Planı" uygulamasındaki `uretim` kayıtlarını `queue.json` ve Instagram'daki paylaşılmış reel'lerle karşılaştır.
 2. Tarihi geçmiş, hatalı veya daha önce paylaşılmış olanları ele.
