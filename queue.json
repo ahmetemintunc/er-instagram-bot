@@ -66,10 +66,11 @@
   "onay": true,
   "muzik": "Grieg - Dag Krali",
   "sira": 5,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-19",
   "slot": "ogle",
-  "zaman": "2026-12-19T12:00"
+  "zaman": "2026-12-19T12:00",
+  "media_id": "18423184660087434"
  },
  {
   "dosya": "yeni-38_karli-5-yer-v5.mp4",
