@@ -90,10 +90,11 @@
   "onay": true,
   "muzik": "Satie - Gymnopedie 1",
   "sira": 7,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-20",
   "slot": "ogle",
-  "zaman": "2026-12-20T12:00"
+  "zaman": "2026-12-20T12:00",
+  "media_id": "18157829269475602"
  },
  {
   "dosya": "yeni-28_havalimani-7-hata-v5.mp4",
