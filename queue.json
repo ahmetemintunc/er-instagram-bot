@@ -102,10 +102,11 @@
   "onay": true,
   "muzik": "Grieg - Sabah",
   "sira": 8,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-20",
   "slot": "aksam",
-  "zaman": "2026-12-20T21:34"
+  "zaman": "2026-12-20T21:34",
+  "media_id": "18158431645527412"
  },
  {
   "dosya": "yeni-39_kis-bavul-8-v4.mp4",
