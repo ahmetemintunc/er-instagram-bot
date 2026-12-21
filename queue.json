@@ -126,10 +126,11 @@
   "onay": true,
   "muzik": "Caykovski - Seker Perisi",
   "sira": 10,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-21",
   "slot": "aksam",
-  "zaman": "2026-12-21T18:30"
+  "zaman": "2026-12-21T18:30",
+  "media_id": "17980885929072923"
  },
  {
   "dosya": "yeni-29_pasaport-kacinci-v5.mp4",
