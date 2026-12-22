@@ -150,10 +150,11 @@
   "onay": true,
   "muzik": "Strauss - Mavi Tuna",
   "sira": 12,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-22",
   "slot": "aksam",
-  "zaman": "2026-12-22T18:30"
+  "zaman": "2026-12-22T18:30",
+  "media_id": "17877926514642324"
  },
  {
   "dosya": "yeni-30_schengen-ret-5-adim-v5.mp4",
