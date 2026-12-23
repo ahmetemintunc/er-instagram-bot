@@ -4,7 +4,10 @@ import json, os, subprocess, sys, time, datetime, urllib.parse, urllib.request, 
 API = "https://graph.facebook.com"  # Unified Login, system-user token
 IG_ID = "17841463482641954"  # @explorersroadmap
 TR = datetime.timezone(datetime.timedelta(hours=3))
-SLOTS = {"ogle": "12:00", "aksam": "18:30"}
+SLOTS = {"ogle": "12:00", "aksam": "18:30", "gece": "23:00"}
+# Her slot hangi sıradan video alır: "yeni" sırası (hat="yeni") sadece 18:30'a, diğerleri 12:00 ve 23:00'a gider
+HAT = {"ogle": "eski", "aksam": "yeni", "gece": "eski"}
+SLOT_BASLANGIC = {"gece": "2026-12-24"}  # 23:00 paylaşımı bu tarihten itibaren başlar
 LATE = datetime.timedelta(hours=4)    # GitHub gecikirse bu süre içinde yine paylaş
 AHEAD = datetime.timedelta(minutes=6)   # tetikleyici 5 dakikada bir gelir; bu kadar yakını bekle
 
@@ -42,9 +45,14 @@ def candidates(queue, now):
         slot = next((s for s, h in SLOTS.items() if i["saat"][11:] == h), "ozel")
         taken.add(i["saat"])
         out.append((t, slot, i))
-    normal = next((i for i in free if not i.get("saat")), None)
+    ilk = {}
+    for lane in set(HAT.values()):
+        ilk[lane] = next((i for i in free if not i.get("saat") and i.get("hat", "eski") == lane), None)
     for day in (now.date() - datetime.timedelta(days=1), now.date(), now.date() + datetime.timedelta(days=1)):
-        for slot, hour in SLOTS.items():
+        for slot, hour in sorted(SLOTS.items(), key=lambda kv: kv[1]):
+            if day.isoformat() < SLOT_BASLANGIC.get(slot, "0000-00-00"):
+                continue
+            normal = ilk[HAT[slot]]
             key = f"{day.isoformat()}T{hour}"
             posted = any(i.get("tarih") == day.isoformat() and i.get("slot") == slot for i in queue)
             if normal and not posted and key not in taken:
