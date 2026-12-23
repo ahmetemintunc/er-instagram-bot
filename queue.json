@@ -162,10 +162,11 @@
   "onay": true,
   "muzik": "Pachelbel - Kanon",
   "sira": 13,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-23",
   "slot": "ogle",
-  "zaman": "2026-12-23T12:00"
+  "zaman": "2026-12-23T12:00",
+  "media_id": "18145786196509248"
  },
  {
   "dosya": "yeni-41_500-euro-hafta-sonu-v4.mp4",
