@@ -356,10 +356,11 @@
   "onay": true,
   "sira": 39,
   "hat": "yeni",
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-24",
   "slot": "aksam",
-  "zaman": "2026-12-24T18:31"
+  "zaman": "2026-12-24T18:31",
+  "media_id": "18122861089791102"
  },
  {
   "dosya": "n24_louvre-giris-ucreti_v2.mp4",
