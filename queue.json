@@ -206,10 +206,11 @@
   "onay": true,
   "muzik": "Beethoven - 5. Senfoni",
   "sira": 17,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-24",
   "slot": "gece",
-  "zaman": "2026-12-24T23:00"
+  "zaman": "2026-12-24T23:00",
+  "media_id": "18142359704509963"
  },
  {
   "dosya": "yeni-47_kart-nakit-v5.mp4",
