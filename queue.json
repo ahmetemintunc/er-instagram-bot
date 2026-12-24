@@ -194,10 +194,11 @@
   "onay": true,
   "muzik": "Brahms - Ninni",
   "sira": 16,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-24",
   "slot": "ogle",
-  "zaman": "2026-12-24T12:00"
+  "zaman": "2026-12-24T12:00",
+  "media_id": "18114527039569375"
  },
  {
   "dosya": "yeni-31_yalniz-ilk-gezi-v5.mp4",
