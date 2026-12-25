@@ -378,10 +378,11 @@
   "onay": true,
   "sira": 40,
   "hat": "yeni",
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-25",
   "slot": "aksam",
-  "zaman": "2026-12-25T18:31"
+  "zaman": "2026-12-25T18:31",
+  "media_id": "18143024803725453"
  },
  {
   "dosya": "n37_venedik-karnavali_v2.mp4",
