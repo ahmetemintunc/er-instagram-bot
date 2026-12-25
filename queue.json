@@ -230,10 +230,11 @@
   "onay": true,
   "muzik": "Dvorak - Yeni Dunya Largo",
   "sira": 19,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-25",
   "slot": "gece",
-  "zaman": "2026-12-25T23:00"
+  "zaman": "2026-12-25T23:00",
+  "media_id": "17965553292081289"
  },
  {
   "dosya": "yeni-43_kahve-fiyatlari-v5.mp4",
