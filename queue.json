@@ -218,10 +218,11 @@
   "onay": true,
   "muzik": "Mozart - 40. Senfoni",
   "sira": 18,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-25",
   "slot": "ogle",
-  "zaman": "2026-12-25T12:00"
+  "zaman": "2026-12-25T12:00",
+  "media_id": "18029146901948420"
  },
  {
   "dosya": "yeni-48_otel-hostel-apart-v4.mp4",
