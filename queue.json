@@ -254,10 +254,11 @@
   "onay": true,
   "muzik": "Joplin - The Entertainer",
   "sira": 21,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-26",
   "slot": "gece",
-  "zaman": "2026-12-26T23:00"
+  "zaman": "2026-12-26T23:00",
+  "media_id": "18490479619116378"
  },
  {
   "dosya": "yeni-32_gezerken-7-ders-v3.mp4",
