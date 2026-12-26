@@ -400,10 +400,11 @@
   "onay": true,
   "sira": 41,
   "hat": "yeni",
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-26",
   "slot": "aksam",
-  "zaman": "2026-12-26T18:31"
+  "zaman": "2026-12-26T18:31",
+  "media_id": "17877848817645590"
  },
  {
   "dosya": "n27_edinburgh-konaklama-vergisi_v2.mp4",
