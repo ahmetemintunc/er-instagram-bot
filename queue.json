@@ -422,10 +422,11 @@
   "onay": true,
   "sira": 42,
   "hat": "yeni",
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-27",
   "slot": "aksam",
-  "zaman": "2026-12-27T18:30"
+  "zaman": "2026-12-27T18:30",
+  "media_id": "17884833339634191"
  },
  {
   "dosya": "n35_pantheon-bileti_v2.mp4",
