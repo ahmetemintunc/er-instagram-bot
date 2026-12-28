@@ -290,10 +290,11 @@
   "onay": true,
   "muzik": "Bach - Badinerie",
   "sira": 24,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-28",
   "slot": "ogle",
-  "zaman": "2026-12-28T12:00"
+  "zaman": "2026-12-28T12:00",
+  "media_id": "17931135171205248"
  },
  {
   "dosya": "yeni2-q01_istedigi-her-seyin-caresi.mp4",
