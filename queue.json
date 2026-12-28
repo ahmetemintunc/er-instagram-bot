@@ -444,10 +444,11 @@
   "onay": true,
   "sira": 43,
   "hat": "yeni",
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-28",
   "slot": "aksam",
-  "zaman": "2026-12-28T18:31"
+  "zaman": "2026-12-28T18:31",
+  "media_id": "18118371671578456"
  },
  {
   "dosya": "n26_bali-turizm-vergisi_v2.mp4",
