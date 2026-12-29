@@ -326,10 +326,11 @@
   "onay": true,
   "muzik": "Bizet - Toreador",
   "sira": 27,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-29",
   "slot": "gece",
-  "zaman": "2026-12-29T23:00"
+  "zaman": "2026-12-29T23:00",
+  "media_id": "18238372345335790"
  },
  {
   "dosya": "yeni2-q05_sabah-0500-sen-ve-ben.mp4",
