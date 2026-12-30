@@ -338,10 +338,11 @@
   "onay": true,
   "muzik": "Schubert - Alabalik",
   "sira": 28,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-30",
   "slot": "ogle",
-  "zaman": "2026-12-30T12:00"
+  "zaman": "2026-12-30T12:00",
+  "media_id": "17949074463382668"
  },
  {
   "dosya": "yeni2-q04_yetismemiz-gereken-yer-yokmus.mp4",
