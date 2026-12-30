@@ -488,10 +488,11 @@
   "onay": true,
   "sira": 45,
   "hat": "yeni",
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-30",
   "slot": "aksam",
-  "zaman": "2026-12-30T18:30"
+  "zaman": "2026-12-30T18:30",
+  "media_id": "18139945831737833"
  },
  {
   "dosya": "n25_fuji-tirmanis-ucreti_v2.mp4",
