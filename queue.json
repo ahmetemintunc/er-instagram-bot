@@ -350,10 +350,11 @@
   "onay": true,
   "muzik": "Handel - Hallelujah",
   "sira": 29,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-30",
   "slot": "gece",
-  "zaman": "2026-12-30T23:01"
+  "zaman": "2026-12-30T23:01",
+  "media_id": "18125089109606227"
  },
  {
   "dosya": "yeni2-q06_rizkiniz-icin-yer-degistirin.mp4",
