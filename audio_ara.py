@@ -16,7 +16,7 @@ kat = {}
 for q in [""] + SORGULAR:
     for a in ara(q):
         k = a["audio_id"]
-        d = kat.setdefault(k, {"id": k, "sanatci": a.get("display_artist"), "ad": a.get("title"), "sure_sn": round((a.get("duration_in_ms") or 0) / 1000), "sorgular": []})
+        d = kat.setdefault(k, {"id": k, "sanatci": a.get("display_artist"), "ad": a.get("title"), "sure_sn": round((a.get("duration_in_ms") or 0) / 1000), "dinle": a.get("on_platform_audio_preview_link"), "sorgular": []})
         d["sorgular"].append(q or "trend")
     print(q or "trend", "->", len(kat), "benzersiz")
 json.dump(list(kat.values()), open("audio_katalog.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
