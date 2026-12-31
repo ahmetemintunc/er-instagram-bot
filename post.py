@@ -92,9 +92,16 @@ def main():
         return
     for deneme in range(3):  # Instagram bazen geçici ERROR döndürüyor, yayından önce tekrar dene
         params = {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}
-        if item.get("audio_id"):  # kuyrukta audio_id varsa Instagram kütüphanesinden müzik ekle
+        if item.get("audio_id") and deneme == 0:  # kuyrukta audio_id varsa Instagram kütüphanesinden müzik ekle; olmazsa videonun kendi sesiyle devam
             params["audio_configuration"] = json.dumps({"audio_id": item["audio_id"], "audio_volume": item.get("audio_volume", 100), "video_volume": item.get("video_volume", 0)})
-        cid = call(f"{IG_ID}/media", params, post=True)["id"]
+            try:
+                cid = call(f"{IG_ID}/media", params, post=True)["id"]
+            except SystemExit as e:
+                print("Müzikli kapsayıcı oluşmadı, müziksiz deneniyor:", e)
+                params.pop("audio_configuration")
+                cid = call(f"{IG_ID}/media", params, post=True)["id"]
+        else:
+            cid = call(f"{IG_ID}/media", params, post=True)["id"]
         for _ in range(20):
             info = call(cid, {"fields": "status_code,status"})
             status = info["status_code"]
