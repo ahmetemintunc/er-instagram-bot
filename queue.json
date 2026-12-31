@@ -452,7 +452,11 @@
   "sira": 34,
   "audio_id": "603966634999716",
   "audio_volume": 100,
-  "video_volume": 0
+  "video_volume": 0,
+  "durum": "gonderiliyor",
+  "tarih": "2026-12-31",
+  "slot": "gece",
+  "zaman": "2026-12-31T23:00"
  },
  {
   "dosya": "yeni2-q07_ne-kadar-sansliyiz.mp4",
