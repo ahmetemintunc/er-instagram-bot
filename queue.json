@@ -514,10 +514,11 @@
   "audio_id": "1063509608641850",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2026-12-31",
   "slot": "aksam",
-  "zaman": "2026-12-31T18:33"
+  "zaman": "2026-12-31T18:33",
+  "media_id": "18085301045564775"
  },
  {
   "dosya": "n42_lizbon-turist-vergisi_v2.mp4",
