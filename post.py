@@ -63,6 +63,14 @@ def main():
     dry = os.environ.get("DRY_RUN") == "true"
     if dry:
         print("Hesap:", call(IG_ID, {"fields": "username"}))
+        # Audio API denemesi (sadece okuma): trend müzik listesi gelirse bot müzik ekleyebilir
+        try:
+            r = call("ig_audio", {"audio_type": "music", "user_id": IG_ID})
+            for a in r.get("audio", [])[:10]:
+                print("Müzik:", a.get("audio_id"), a.get("display_artist"), "-", a.get("title"), a.get("duration_in_ms"))
+            print("Audio API çalışıyor, müzik sayısı:", len(r.get("audio", [])))
+        except SystemExit as e:
+            print("Audio API denemesi başarısız:", e)
     while True:
         queue, now = load(), datetime.datetime.now(TR)
         upcoming = candidates(queue, now)
@@ -83,7 +91,10 @@ def main():
             print("Video erişilebilir:", r.status, r.headers.get("Content-Type"))
         return
     for deneme in range(3):  # Instagram bazen geçici ERROR döndürüyor, yayından önce tekrar dene
-        cid = call(f"{IG_ID}/media", {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}, post=True)["id"]
+        params = {"media_type": "REELS", "video_url": url, "caption": item["aciklama"]}
+        if item.get("audio_id"):  # kuyrukta audio_id varsa Instagram kütüphanesinden müzik ekle
+            params["audio_configuration"] = json.dumps({"audio_id": item["audio_id"], "audio_volume": item.get("audio_volume", 100), "video_volume": item.get("video_volume", 0)})
+        cid = call(f"{IG_ID}/media", params, post=True)["id"]
         for _ in range(20):
             info = call(cid, {"fields": "status_code,status"})
             status = info["status_code"]
