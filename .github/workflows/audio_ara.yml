@@ -1,0 +1,24 @@
+name: Audio arama
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: audio-ara
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ara ve kaydet
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          python audio_ara.py
+          git config user.name "er-bot"
+          git config user.email "er-bot@users.noreply.github.com"
+          git add audio_katalog.json
+          git commit -m "audio katalog" || echo "değişiklik yok"
+          git pull --rebase
+          git push
