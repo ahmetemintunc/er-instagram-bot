@@ -468,10 +468,11 @@
   "audio_id": "1358169835449964",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2027-01-01",
   "slot": "ogle",
-  "zaman": "2027-01-01T12:00"
+  "zaman": "2027-01-01T12:00",
+  "media_id": "18108712697652689"
  },
  {
   "dosya": "yeni2-i06_pasaport-renkleri.mp4",
