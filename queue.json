@@ -539,7 +539,11 @@
   "muzik": "Instagram - Tony Dark Eyes - Monaco (Instrumental)",
   "audio_id": "2243880519448914",
   "audio_volume": 100,
-  "video_volume": 0
+  "video_volume": 0,
+  "durum": "gonderiliyor",
+  "tarih": "2027-01-01",
+  "slot": "aksam",
+  "zaman": "2027-01-01T18:30"
  },
  {
   "dosya": "n25_fuji-tirmanis-ucreti_v2.mp4",
