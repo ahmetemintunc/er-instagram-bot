@@ -540,10 +540,11 @@
   "audio_id": "2243880519448914",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2027-01-01",
   "slot": "aksam",
-  "zaman": "2027-01-01T18:30"
+  "zaman": "2027-01-01T18:30",
+  "media_id": "17925476448520246"
  },
  {
   "dosya": "n25_fuji-tirmanis-ucreti_v2.mp4",
