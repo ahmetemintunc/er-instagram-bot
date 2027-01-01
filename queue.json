@@ -483,10 +483,11 @@
   "audio_id": "1018682932882496",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2027-01-01",
   "slot": "gece",
-  "zaman": "2027-01-01T23:01"
+  "zaman": "2027-01-01T23:01",
+  "media_id": "18050469647835445"
  },
  {
   "dosya": "yeni2-q09_evden-cikmaya-usenirim.mp4",
