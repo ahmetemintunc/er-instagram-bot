@@ -565,7 +565,11 @@
   "muzik": "Instagram - Alex Blue - Landscapes (Instrumental)",
   "audio_id": "1276293710124582",
   "audio_volume": 100,
-  "video_volume": 0
+  "video_volume": 0,
+  "durum": "gonderiliyor",
+  "tarih": "2027-01-02",
+  "slot": "aksam",
+  "zaman": "2027-01-02T18:30"
  },
  {
   "dosya": "n30_bulgaristan-euro_v2.mp4",
