@@ -512,7 +512,11 @@
   "muzik": "Instagram - Global Genius - Surfside Drive (Instrumental)",
   "audio_id": "289445007035063",
   "audio_volume": 100,
-  "video_volume": 0
+  "video_volume": 0,
+  "durum": "gonderiliyor",
+  "tarih": "2027-01-02",
+  "slot": "gece",
+  "zaman": "2027-01-02T23:00"
  },
  {
   "dosya": "yeni6-ingiltere-vize-zam.mp4",
