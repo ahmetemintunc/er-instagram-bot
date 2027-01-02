@@ -513,10 +513,11 @@
   "audio_id": "289445007035063",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2027-01-02",
   "slot": "gece",
-  "zaman": "2027-01-02T23:00"
+  "zaman": "2027-01-02T23:00",
+  "media_id": "18113139605204263"
  },
  {
   "dosya": "yeni6-ingiltere-vize-zam.mp4",
