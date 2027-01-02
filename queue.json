@@ -566,10 +566,11 @@
   "audio_id": "1276293710124582",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2027-01-02",
   "slot": "aksam",
-  "zaman": "2027-01-02T18:30"
+  "zaman": "2027-01-02T18:30",
+  "media_id": "17916917826306045"
  },
  {
   "dosya": "n30_bulgaristan-euro_v2.mp4",
