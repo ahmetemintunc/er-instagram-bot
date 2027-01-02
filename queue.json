@@ -497,7 +497,11 @@
   "sira": 33,
   "audio_id": "2249484511917953",
   "audio_volume": 100,
-  "video_volume": 0
+  "video_volume": 0,
+  "durum": "gonderiliyor",
+  "tarih": "2027-01-02",
+  "slot": "ogle",
+  "zaman": "2027-01-02T12:00"
  },
  {
   "dosya": "yeni6-havalimani-yeni-kurallar.mp4",
