@@ -498,10 +498,11 @@
   "audio_id": "2249484511917953",
   "audio_volume": 100,
   "video_volume": 0,
-  "durum": "gonderiliyor",
+  "durum": "paylasildi",
   "tarih": "2027-01-02",
   "slot": "ogle",
-  "zaman": "2027-01-02T12:00"
+  "zaman": "2027-01-02T12:00",
+  "media_id": "17971798602210558"
  },
  {
   "dosya": "yeni6-havalimani-yeni-kurallar.mp4",
